@@ -181,9 +181,25 @@ Each case includes:
 | `mixed-helper-rule` | Multiple fields with OR helpers combined |
 | `all-fields` | All 6 schema fields in a single policy |
 
-### Intended Use
+### Running the Evaluation
 
-Run the generator against each `policy_narrative` and compare the output to `expected_rego` to measure prompt accuracy and regression-test prompt changes.
+```bash
+export OPENAI_API_KEY="your_api_key_here"
+node eval.mjs
+```
+
+`eval.mjs` runs all 100 cases sequentially (to respect rate limits), prints a live `[TCxxx] PASS/FAIL` line per case, then prints a summary table broken down by pattern.
+
+### Comparison Strategy: Semantic Rego Equality
+
+Simple text diffing fails when the model produces semantically identical Rego with different ordering. `eval.mjs` uses a Rego-aware structural comparison instead:
+
+1. **Parse** each Rego string into a rule-map: `{ ruleName → [body, ...] }`
+2. **Sort conditions** within each rule body (AND-commutativity — order of conditions doesn't matter)
+3. **Sort bodies** per rule name (OR-commutativity — multiple definitions of the same rule are an implicit OR)
+4. **Compare** the resulting maps via `JSON.stringify`
+
+This correctly treats `valid_job_family { A } valid_job_family { B }` as equal to `valid_job_family { B } valid_job_family { A }`, and `allow { X \n Y }` as equal to `allow { Y \n X }`, while still rejecting wrong field paths, wrong values, or missing/extra conditions.
 
 ---
 
