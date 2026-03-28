@@ -1,0 +1,181 @@
+# Rego Policy Generator (Natural Language → Rego)
+
+A simple Node.js utility that converts natural-language access control policies into **Rego** (OPA) policies using OpenAI’s GPT models.
+
+This project is designed as a **lightweight starting point** for policy authoring workflows, where users describe access rules in plain English and receive machine-executable Rego in return.
+
+---
+
+## 🚀 Features
+
+* Convert natural-language policy descriptions into valid Rego
+* Uses a **well-defined schema** for consistent policy generation
+* Supports identity, dataset, and context-based conditions
+* Simple CLI interface for quick testing and prototyping
+* Built on OpenAI **Responses API**
+
+---
+
+## 📦 Requirements
+
+* Node.js ≥ 18
+* OpenAI API key
+
+---
+
+## 🔧 Installation
+
+```bash
+git clone <your-repo-url>
+cd <your-project-folder>
+npm install openai
+```
+
+---
+
+## 🔑 Set API Key
+
+Set your OpenAI API key as an environment variable:
+
+```bash
+export OPENAI_API_KEY="your_api_key_here"
+```
+
+---
+
+## ▶️ Usage
+
+Run the script with a policy narrative:
+
+```bash
+node generate-rego.mjs "Allow access for users in the finance job family when the dataset intended purpose is reporting and the user's intent is reporting."
+```
+
+---
+
+## 🧠 Supported Schema
+
+The generator only uses the following input fields:
+
+### Identity
+
+* `input.identity.job_family`
+* `input.identity.line_of_business`
+
+### Dataset
+
+* `input.dataset.data_sensitivity`
+* `input.dataset.contains_pii`
+* `input.dataset.intended_purpose`
+
+### Context
+
+* `input.context.intent`
+
+---
+
+## 📘 Field Semantics
+
+| Field                     | Description                               |
+| ------------------------- | ----------------------------------------- |
+| identity.job_family       | User’s job family                         |
+| identity.line_of_business | User’s line of business                   |
+| dataset.data_sensitivity  | Dataset sensitivity classification        |
+| dataset.contains_pii      | Whether dataset contains PII (true/false) |
+| dataset.intended_purpose  | Approved use of dataset                   |
+| context.intent            | User’s current access intent              |
+
+---
+
+## 🧾 Example
+
+### Input (Natural Language)
+
+```text
+For any user in the data_science job family, allow access to any dataset whose data sensitivity is internal or public and whose intended purpose is modeling.
+```
+
+### Output (Rego)
+
+```rego
+valid_sensitivity {
+   input.dataset.data_sensitivity == "internal"
+}
+
+valid_sensitivity {
+   input.dataset.data_sensitivity == "public"
+}
+
+allow {
+   input.identity.job_family == "data_science"
+   valid_sensitivity
+   input.dataset.intended_purpose == "modeling"
+}
+```
+
+---
+
+## ⚙️ How It Works
+
+1. The user provides a natural-language policy.
+2. A structured prompt defines:
+
+   * allowed fields
+   * mapping rules
+   * examples
+3. The OpenAI model generates Rego using those constraints.
+4. The result is printed to stdout.
+
+---
+
+## ⚠️ Limitations
+
+* No validation step (single-pass generation only)
+* Model may produce incorrect logic for complex policies
+* No guarantee of semantic correctness (only syntactic guidance)
+* Requires careful prompt design for consistency
+
+---
+
+## 🔄 Future Improvements
+
+* Add **validation agent** (second-pass verification)
+* Introduce **structured output (JSON schema)** before Rego generation
+* Support more operators (AND/OR groups, membership, etc.)
+* Add unit tests for generated policies
+* Build UI or API service layer
+
+---
+
+## 🧪 Example Enhancements
+
+Possible next step:
+
+* Convert natural language → JSON Logic → Rego
+* Add policy linting
+* Integrate with OPA for runtime evaluation
+
+---
+
+## 📄 License
+
+MIT (or your preferred license)
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome. Suggested areas:
+
+* Prompt engineering improvements
+* Rego formatting consistency
+* Validation frameworks
+* Additional policy patterns
+
+---
+
+## 📬 Notes
+
+This project is intended for **prototyping and experimentation**, not production use without validation safeguards.
+
+---
