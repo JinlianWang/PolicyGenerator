@@ -133,6 +133,7 @@ async function main() {
       failed.push({ id, pattern, error });
       const errSnippet = (error || 'unknown error').split('\n')[0];
       console.log(`[${id}] FAIL  ${pattern}`);
+      console.log(`  Narrative:\n    ${policy_narrative}\n`);
       console.log(`  Error: ${errSnippet}`);
       continue;
     }
@@ -145,9 +146,11 @@ async function main() {
       const normalizedExpected = normalize(expected_rego);
       const normalizedGot = normalize(output);
       failed.push({ id, pattern, expected: normalizedExpected, got: normalizedGot });
+      const indent = lines => lines.split('\n').map(l => '    ' + l).join('\n');
       console.log(`[${id}] FAIL  ${pattern}`);
-      console.log(`  Expected: ${normalizedExpected.replace(/\n/g, '\\n')}`);
-      console.log(`  Got:      ${normalizedGot.replace(/\n/g, '\\n')}`);
+      console.log(`  Narrative:\n    ${policy_narrative}\n`);
+      console.log(`  Expected Rego:\n${indent(normalizedExpected)}\n`);
+      console.log(`  Got:\n${indent(normalizedGot)}\n`);
     }
   }
 
