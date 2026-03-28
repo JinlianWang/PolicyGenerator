@@ -83,7 +83,37 @@ function runCase(narrative) {
 async function main() {
   const datasetPath = join(__dirname, 'policy_rego_eval_dataset.json');
   const dataset = JSON.parse(readFileSync(datasetPath, 'utf8'));
-  const cases = dataset.cases;
+
+  // Optional range argument: node eval.mjs 30-40
+  const rangeArg = process.argv[2];
+  let rangeStart = null;
+  let rangeEnd = null;
+  if (rangeArg) {
+    const m = rangeArg.match(/^(\d+)-(\d+)$/);
+    if (!m) {
+      console.error(`Invalid range format: "${rangeArg}". Expected e.g. 30-40`);
+      process.exit(1);
+    }
+    rangeStart = parseInt(m[1], 10);
+    rangeEnd = parseInt(m[2], 10);
+    if (rangeStart > rangeEnd) {
+      console.error(`Invalid range: start (${rangeStart}) must be <= end (${rangeEnd})`);
+      process.exit(1);
+    }
+  }
+
+  const allCases = dataset.cases;
+  const cases = rangeStart !== null
+    ? allCases.filter(tc => {
+        const n = parseInt(tc.id.replace(/\D/g, ''), 10);
+        return n >= rangeStart && n <= rangeEnd;
+      })
+    : allCases;
+
+  if (cases.length === 0) {
+    console.error(`No test cases found for range ${rangeArg}`);
+    process.exit(1);
+  }
 
   const passed = [];
   const failed = [];
@@ -128,7 +158,11 @@ async function main() {
   const failRate = ((failCount / total) * 100).toFixed(1);
 
   console.log('\n========================================');
-  console.log(`Results: ${passCount}/${total} passed (${passRate}%)`);
+  if (rangeStart !== null) {
+    console.log(`Range:   TC${String(rangeStart).padStart(3, '0')}–TC${String(rangeEnd).padStart(3, '0')}`);
+  }
+  console.log(`Total:   ${total} executed`);
+  console.log(`Passed:  ${passCount}/${total} (${passRate}%)`);
   console.log(`Failed:  ${failCount}/${total} (${failRate}%)`);
   console.log('\nBy pattern:');
 

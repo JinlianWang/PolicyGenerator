@@ -185,10 +185,17 @@ Each case includes:
 
 ```bash
 export OPENAI_API_KEY="your_api_key_here"
+
+# Run all 100 cases
 node eval.mjs
+
+# Run a specific range (e.g. TC030–TC040)
+node eval.mjs 30-40
 ```
 
-`eval.mjs` runs all 100 cases sequentially (to respect rate limits), prints a live `[TCxxx] PASS/FAIL` line per case, then prints a summary table broken down by pattern.
+`eval.mjs` runs cases sequentially (to respect rate limits), prints a live `[TCxxx] PASS/FAIL` line per case, then prints a summary. When a range is given, only cases whose TC number falls within it are executed.
+
+The summary includes the range (if specified), total cases executed, number passed, number failed, and pass/fail percentages — both overall and broken down by pattern.
 
 ### Comparison Strategy: Semantic Rego Equality
 
