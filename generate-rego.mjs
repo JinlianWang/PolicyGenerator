@@ -43,6 +43,14 @@ Field meanings:
 - dataset.intended_purpose = dataset's approved or intended use
 - context.intent = user's current purpose for requesting access
 
+Allowed values per field (use exactly as shown, with underscores):
+- identity.job_family:        "data_science", "data_engineering", "finance", "marketing", "risk_management"
+- identity.line_of_business:  "retail_banking", "credit_cards", "commercial_banking", "enterprise_risk", "marketing"
+- dataset.data_sensitivity:   "public", "internal", "confidential"
+- dataset.contains_pii:       true, false
+- dataset.intended_purpose:   "modeling", "reporting", "marketing"
+- context.intent:             "modeling", "reporting", "marketing"
+
 Rules:
 - Output valid Rego only.
 - Use "allow" as the final decision rule.
