@@ -2,7 +2,9 @@
 //
 // Usage:
 //   export OPENAI_API_KEY="your_api_key_here"
-//   node eval.mjs
+//   node eval.mjs              # all cases
+//   node eval.mjs 30-40        # range
+//   node eval.mjs 200,210      # explicit list
 //
 // Runs all cases in policy_rego_eval_dataset.json through generate-rego.mjs,
 // compares output semantically, and prints pass/fail stats.
@@ -84,31 +86,39 @@ async function main() {
   const datasetPath = join(__dirname, 'policy_rego_eval_dataset.json');
   const dataset = JSON.parse(readFileSync(datasetPath, 'utf8'));
 
-  // Optional range argument: node eval.mjs 30-40
+  // Optional range argument: node eval.mjs 30-40  (range)
+  //                          node eval.mjs 200,210 (explicit list)
   const rangeArg = process.argv[2];
   let rangeStart = null;
   let rangeEnd = null;
+  let explicitIds = null;
   if (rangeArg) {
-    const m = rangeArg.match(/^(\d+)-(\d+)$/);
-    if (!m) {
-      console.error(`Invalid range format: "${rangeArg}". Expected e.g. 30-40`);
-      process.exit(1);
-    }
-    rangeStart = parseInt(m[1], 10);
-    rangeEnd = parseInt(m[2], 10);
-    if (rangeStart > rangeEnd) {
-      console.error(`Invalid range: start (${rangeStart}) must be <= end (${rangeEnd})`);
+    const rangeMatch = rangeArg.match(/^(\d+)-(\d+)$/);
+    const listMatch = rangeArg.match(/^(\d+(?:,\d+)+)$/);
+    if (rangeMatch) {
+      rangeStart = parseInt(rangeMatch[1], 10);
+      rangeEnd = parseInt(rangeMatch[2], 10);
+      if (rangeStart > rangeEnd) {
+        console.error(`Invalid range: start (${rangeStart}) must be <= end (${rangeEnd})`);
+        process.exit(1);
+      }
+    } else if (listMatch) {
+      explicitIds = new Set(rangeArg.split(',').map(n => parseInt(n, 10)));
+    } else {
+      console.error(`Invalid range format: "${rangeArg}". Expected e.g. 30-40 or 200,210`);
       process.exit(1);
     }
   }
 
   const allCases = dataset.cases;
-  const cases = rangeStart !== null
-    ? allCases.filter(tc => {
-        const n = parseInt(tc.id.replace(/\D/g, ''), 10);
-        return n >= rangeStart && n <= rangeEnd;
-      })
-    : allCases;
+  const cases = explicitIds !== null
+    ? allCases.filter(tc => explicitIds.has(parseInt(tc.id.replace(/\D/g, ''), 10)))
+    : rangeStart !== null
+      ? allCases.filter(tc => {
+          const n = parseInt(tc.id.replace(/\D/g, ''), 10);
+          return n >= rangeStart && n <= rangeEnd;
+        })
+      : allCases;
 
   if (cases.length === 0) {
     console.error(`No test cases found for range ${rangeArg}`);
@@ -161,7 +171,10 @@ async function main() {
   const failRate = ((failCount / total) * 100).toFixed(1);
 
   console.log('\n========================================');
-  if (rangeStart !== null) {
+  if (explicitIds !== null) {
+    const ids = [...explicitIds].sort((a, b) => a - b).map(n => `TC${String(n).padStart(3, '0')}`).join(', ');
+    console.log(`Cases:   ${ids}`);
+  } else if (rangeStart !== null) {
     console.log(`Range:   TC${String(rangeStart).padStart(3, '0')}–TC${String(rangeEnd).padStart(3, '0')}`);
   }
   console.log(`Total:   ${total} executed`);
