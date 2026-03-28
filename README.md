@@ -157,6 +157,36 @@ Possible next step:
 
 ---
 
+## 🧪 Evaluation Dataset
+
+The file `policy_rego_eval_dataset.json` contains **100 labeled test cases** for benchmarking the generator's output quality.
+
+Each case includes:
+- `id` — test case identifier (TC001–TC100)
+- `pattern` — category of policy complexity
+- `policy_narrative` — natural-language input
+- `expected_rego` — ground-truth Rego output
+
+### Patterns Covered
+
+| Pattern | Description |
+|---|---|
+| `single-condition` | One field, one value |
+| `boolean-field` | `contains_pii` true/false checks |
+| `identity-and-context` | job_family + intent |
+| `identity-and-dataset` | job_family + data sensitivity |
+| `identity-dataset-context-boolean` | 4-field AND conditions |
+| `dataset-purpose-and-context` | intended_purpose + intent |
+| `or-within-field` | Multiple values on one field using helper rules |
+| `mixed-helper-rule` | Multiple fields with OR helpers combined |
+| `all-fields` | All 6 schema fields in a single policy |
+
+### Intended Use
+
+Run the generator against each `policy_narrative` and compare the output to `expected_rego` to measure prompt accuracy and regression-test prompt changes.
+
+---
+
 ## 📄 License
 
 MIT (or your preferred license)

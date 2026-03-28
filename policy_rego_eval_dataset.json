@@ -1,0 +1,613 @@
+{
+  "schema_fields": [
+    "input.identity.job_family",
+    "input.identity.line_of_business",
+    "input.dataset.data_sensitivity",
+    "input.dataset.contains_pii",
+    "input.dataset.intended_purpose",
+    "input.context.intent"
+  ],
+  "description": "Evaluation dataset of 100 natural-language policy narratives paired with expected Rego policies.",
+  "cases": [
+    {
+      "id": "TC001",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the user is in the \"data_science\" job family.",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_science\"\n}"
+    },
+    {
+      "id": "TC002",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the user is in the \"data_engineering\" job family.",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_engineering\"\n}"
+    },
+    {
+      "id": "TC003",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the user is in the \"finance\" job family.",
+      "expected_rego": "allow {\n   input.identity.job_family == \"finance\"\n}"
+    },
+    {
+      "id": "TC004",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the user is in the \"marketing\" job family.",
+      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n}"
+    },
+    {
+      "id": "TC005",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the user is in the \"retail_banking\" line of business.",
+      "expected_rego": "allow {\n   input.identity.line_of_business == \"retail_banking\"\n}"
+    },
+    {
+      "id": "TC006",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the user is in the \"credit_cards\" line of business.",
+      "expected_rego": "allow {\n   input.identity.line_of_business == \"credit_cards\"\n}"
+    },
+    {
+      "id": "TC007",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the user is in the \"commercial_banking\" line of business.",
+      "expected_rego": "allow {\n   input.identity.line_of_business == \"commercial_banking\"\n}"
+    },
+    {
+      "id": "TC008",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the user is in the \"enterprise_risk\" line of business.",
+      "expected_rego": "allow {\n   input.identity.line_of_business == \"enterprise_risk\"\n}"
+    },
+    {
+      "id": "TC009",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the dataset data sensitivity is \"public\".",
+      "expected_rego": "allow {\n   input.dataset.data_sensitivity == \"public\"\n}"
+    },
+    {
+      "id": "TC010",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the dataset data sensitivity is \"internal\".",
+      "expected_rego": "allow {\n   input.dataset.data_sensitivity == \"internal\"\n}"
+    },
+    {
+      "id": "TC011",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the dataset data sensitivity is \"confidential\".",
+      "expected_rego": "allow {\n   input.dataset.data_sensitivity == \"confidential\"\n}"
+    },
+    {
+      "id": "TC012",
+      "pattern": "boolean-field",
+      "policy_narrative": "Allow access if the dataset contains PII.",
+      "expected_rego": "allow {\n   input.dataset.contains_pii == true\n}"
+    },
+    {
+      "id": "TC013",
+      "pattern": "boolean-field",
+      "policy_narrative": "Allow access if the dataset does not contain PII.",
+      "expected_rego": "allow {\n   input.dataset.contains_pii == false\n}"
+    },
+    {
+      "id": "TC014",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the dataset intended purpose is \"modeling\".",
+      "expected_rego": "allow {\n   input.dataset.intended_purpose == \"modeling\"\n}"
+    },
+    {
+      "id": "TC015",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the dataset intended purpose is \"reporting\".",
+      "expected_rego": "allow {\n   input.dataset.intended_purpose == \"reporting\"\n}"
+    },
+    {
+      "id": "TC016",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the dataset intended purpose is \"marketing\".",
+      "expected_rego": "allow {\n   input.dataset.intended_purpose == \"marketing\"\n}"
+    },
+    {
+      "id": "TC017",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the user is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC018",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC019",
+      "pattern": "single-condition",
+      "policy_narrative": "Allow access if the user is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC020",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"data_science\" job family and is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_science\"\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC021",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"data_science\" job family and is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_science\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC022",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"data_science\" job family and is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_science\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC023",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"data_engineering\" job family and is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_engineering\"\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC024",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"data_engineering\" job family and is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_engineering\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC025",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"data_engineering\" job family and is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_engineering\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC026",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"finance\" job family and is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"finance\"\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC027",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"finance\" job family and is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"finance\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC028",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"finance\" job family and is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"finance\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC029",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"marketing\" job family and is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC030",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"marketing\" job family and is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC031",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"marketing\" job family and is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC032",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"risk_management\" job family and is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"risk_management\"\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC033",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"risk_management\" job family and is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"risk_management\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC034",
+      "pattern": "identity-and-context",
+      "policy_narrative": "Allow access if the user is in the \"risk_management\" job family and is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"risk_management\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC035",
+      "pattern": "identity-and-dataset",
+      "policy_narrative": "Allow access if the user is in the \"data_science\" job family and the dataset data sensitivity is \"internal\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_science\"\n   input.dataset.data_sensitivity == \"internal\"\n}"
+    },
+    {
+      "id": "TC036",
+      "pattern": "identity-and-dataset",
+      "policy_narrative": "Allow access if the user is in the \"data_engineering\" job family and the dataset data sensitivity is \"public\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_engineering\"\n   input.dataset.data_sensitivity == \"public\"\n}"
+    },
+    {
+      "id": "TC037",
+      "pattern": "identity-and-dataset",
+      "policy_narrative": "Allow access if the user is in the \"finance\" job family and the dataset data sensitivity is \"confidential\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"finance\"\n   input.dataset.data_sensitivity == \"confidential\"\n}"
+    },
+    {
+      "id": "TC038",
+      "pattern": "identity-and-dataset",
+      "policy_narrative": "Allow access if the user is in the \"marketing\" job family and the dataset data sensitivity is \"public\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n   input.dataset.data_sensitivity == \"public\"\n}"
+    },
+    {
+      "id": "TC039",
+      "pattern": "identity-and-dataset",
+      "policy_narrative": "Allow access if the user is in the \"risk_management\" job family and the dataset data sensitivity is \"internal\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"risk_management\"\n   input.dataset.data_sensitivity == \"internal\"\n}"
+    },
+    {
+      "id": "TC040",
+      "pattern": "identity-and-dataset",
+      "policy_narrative": "Allow access if the user is in the \"data_science\" job family and the dataset data sensitivity is \"confidential\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_science\"\n   input.dataset.data_sensitivity == \"confidential\"\n}"
+    },
+    {
+      "id": "TC041",
+      "pattern": "identity-and-dataset",
+      "policy_narrative": "Allow access if the user is in the \"finance\" job family and the dataset data sensitivity is \"internal\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"finance\"\n   input.dataset.data_sensitivity == \"internal\"\n}"
+    },
+    {
+      "id": "TC042",
+      "pattern": "identity-and-dataset",
+      "policy_narrative": "Allow access if the user is in the \"marketing\" job family and the dataset data sensitivity is \"internal\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n   input.dataset.data_sensitivity == \"internal\"\n}"
+    },
+    {
+      "id": "TC043",
+      "pattern": "identity-and-dataset",
+      "policy_narrative": "Allow access if the user is in the \"data_engineering\" job family and the dataset data sensitivity is \"confidential\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_engineering\"\n   input.dataset.data_sensitivity == \"confidential\"\n}"
+    },
+    {
+      "id": "TC044",
+      "pattern": "identity-and-dataset",
+      "policy_narrative": "Allow access if the user is in the \"risk_management\" job family and the dataset data sensitivity is \"public\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"risk_management\"\n   input.dataset.data_sensitivity == \"public\"\n}"
+    },
+    {
+      "id": "TC045",
+      "pattern": "identity-dataset-context-boolean",
+      "policy_narrative": "Allow access if the user is in the \"data_science\" job family, the dataset data sensitivity is \"internal\", the dataset does not contain PII, and the user is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_science\"\n   input.dataset.data_sensitivity == \"internal\"\n   input.dataset.contains_pii == false\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC046",
+      "pattern": "identity-dataset-context-boolean",
+      "policy_narrative": "Allow access if the user is in the \"data_engineering\" job family, the dataset data sensitivity is \"public\", the dataset does not contain PII, and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_engineering\"\n   input.dataset.data_sensitivity == \"public\"\n   input.dataset.contains_pii == false\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC047",
+      "pattern": "identity-dataset-context-boolean",
+      "policy_narrative": "Allow access if the user is in the \"finance\" job family, the dataset data sensitivity is \"confidential\", the dataset contains PII, and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"finance\"\n   input.dataset.data_sensitivity == \"confidential\"\n   input.dataset.contains_pii == true\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC048",
+      "pattern": "identity-dataset-context-boolean",
+      "policy_narrative": "Allow access if the user is in the \"marketing\" job family, the dataset data sensitivity is \"public\", the dataset does not contain PII, and the user is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n   input.dataset.data_sensitivity == \"public\"\n   input.dataset.contains_pii == false\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC049",
+      "pattern": "identity-dataset-context-boolean",
+      "policy_narrative": "Allow access if the user is in the \"risk_management\" job family, the dataset data sensitivity is \"internal\", the dataset contains PII, and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"risk_management\"\n   input.dataset.data_sensitivity == \"internal\"\n   input.dataset.contains_pii == true\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC050",
+      "pattern": "identity-dataset-context-boolean",
+      "policy_narrative": "Allow access if the user is in the \"data_science\" job family, the dataset data sensitivity is \"confidential\", the dataset contains PII, and the user is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_science\"\n   input.dataset.data_sensitivity == \"confidential\"\n   input.dataset.contains_pii == true\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC051",
+      "pattern": "identity-dataset-context-boolean",
+      "policy_narrative": "Allow access if the user is in the \"data_engineering\" job family, the dataset data sensitivity is \"internal\", the dataset does not contain PII, and the user is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_engineering\"\n   input.dataset.data_sensitivity == \"internal\"\n   input.dataset.contains_pii == false\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC052",
+      "pattern": "identity-dataset-context-boolean",
+      "policy_narrative": "Allow access if the user is in the \"finance\" job family, the dataset data sensitivity is \"internal\", the dataset contains PII, and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"finance\"\n   input.dataset.data_sensitivity == \"internal\"\n   input.dataset.contains_pii == true\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC053",
+      "pattern": "identity-dataset-context-boolean",
+      "policy_narrative": "Allow access if the user is in the \"marketing\" job family, the dataset data sensitivity is \"internal\", the dataset does not contain PII, and the user is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n   input.dataset.data_sensitivity == \"internal\"\n   input.dataset.contains_pii == false\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC054",
+      "pattern": "identity-dataset-context-boolean",
+      "policy_narrative": "Allow access if the user is in the \"risk_management\" job family, the dataset data sensitivity is \"confidential\", the dataset contains PII, and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"risk_management\"\n   input.dataset.data_sensitivity == \"confidential\"\n   input.dataset.contains_pii == true\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC055",
+      "pattern": "identity-dataset-context-boolean",
+      "policy_narrative": "Allow access if the user is in the \"data_science\" job family, the dataset data sensitivity is \"public\", the dataset does not contain PII, and the user is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_science\"\n   input.dataset.data_sensitivity == \"public\"\n   input.dataset.contains_pii == false\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC056",
+      "pattern": "identity-dataset-context-boolean",
+      "policy_narrative": "Allow access if the user is in the \"finance\" job family, the dataset data sensitivity is \"public\", the dataset does not contain PII, and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"finance\"\n   input.dataset.data_sensitivity == \"public\"\n   input.dataset.contains_pii == false\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC057",
+      "pattern": "dataset-purpose-and-context",
+      "policy_narrative": "Allow access if the dataset intended purpose is \"modeling\" and the user is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.dataset.intended_purpose == \"modeling\"\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC058",
+      "pattern": "dataset-purpose-and-context",
+      "policy_narrative": "Allow access if the dataset intended purpose is \"reporting\" and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.dataset.intended_purpose == \"reporting\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC059",
+      "pattern": "dataset-purpose-and-context",
+      "policy_narrative": "Allow access if the dataset intended purpose is \"marketing\" and the user is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.dataset.intended_purpose == \"marketing\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC060",
+      "pattern": "dataset-purpose-and-context",
+      "policy_narrative": "Allow access if the dataset intended purpose is \"modeling\" and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.dataset.intended_purpose == \"modeling\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC061",
+      "pattern": "dataset-purpose-and-context",
+      "policy_narrative": "Allow access if the dataset intended purpose is \"reporting\" and the user is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.dataset.intended_purpose == \"reporting\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC062",
+      "pattern": "dataset-purpose-and-context",
+      "policy_narrative": "Allow access if the dataset intended purpose is \"marketing\" and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.dataset.intended_purpose == \"marketing\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC063",
+      "pattern": "dataset-purpose-and-context",
+      "policy_narrative": "Allow access if the dataset intended purpose is \"reporting\" and the user is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.dataset.intended_purpose == \"reporting\"\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC064",
+      "pattern": "dataset-purpose-and-context",
+      "policy_narrative": "Allow access if the dataset intended purpose is \"marketing\" and the user is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.dataset.intended_purpose == \"marketing\"\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC065",
+      "pattern": "or-within-field",
+      "policy_narrative": "Allow access for any user in the \"data_science\" or \"data_engineering\" job family.",
+      "expected_rego": "valid_job_family {\n   input.identity.job_family == \"data_science\"\n}\n\nvalid_job_family {\n   input.identity.job_family == \"data_engineering\"\n}\n\nallow {\n   valid_job_family\n}"
+    },
+    {
+      "id": "TC066",
+      "pattern": "or-within-field",
+      "policy_narrative": "Allow access for any user in the \"finance\" or \"risk_management\" job family.",
+      "expected_rego": "valid_job_family {\n   input.identity.job_family == \"finance\"\n}\n\nvalid_job_family {\n   input.identity.job_family == \"risk_management\"\n}\n\nallow {\n   valid_job_family\n}"
+    },
+    {
+      "id": "TC067",
+      "pattern": "or-within-field",
+      "policy_narrative": "Allow access for any user in the \"retail_banking\" or \"credit_cards\" line of business.",
+      "expected_rego": "valid_lob {\n   input.identity.line_of_business == \"retail_banking\"\n}\n\nvalid_lob {\n   input.identity.line_of_business == \"credit_cards\"\n}\n\nallow {\n   valid_lob\n}"
+    },
+    {
+      "id": "TC068",
+      "pattern": "or-within-field",
+      "policy_narrative": "Allow access for any dataset whose data sensitivity is \"internal\" or \"public\".",
+      "expected_rego": "valid_sensitivity {\n   input.dataset.data_sensitivity == \"internal\"\n}\n\nvalid_sensitivity {\n   input.dataset.data_sensitivity == \"public\"\n}\n\nallow {\n   valid_sensitivity\n}"
+    },
+    {
+      "id": "TC069",
+      "pattern": "or-within-field",
+      "policy_narrative": "Allow access for any dataset whose data sensitivity is \"public\" or \"confidential\".",
+      "expected_rego": "valid_sensitivity {\n   input.dataset.data_sensitivity == \"public\"\n}\n\nvalid_sensitivity {\n   input.dataset.data_sensitivity == \"confidential\"\n}\n\nallow {\n   valid_sensitivity\n}"
+    },
+    {
+      "id": "TC070",
+      "pattern": "or-within-field",
+      "policy_narrative": "Allow access for any dataset whose intended purpose is \"modeling\" or \"reporting\".",
+      "expected_rego": "valid_purpose {\n   input.dataset.intended_purpose == \"modeling\"\n}\n\nvalid_purpose {\n   input.dataset.intended_purpose == \"reporting\"\n}\n\nallow {\n   valid_purpose\n}"
+    },
+    {
+      "id": "TC071",
+      "pattern": "or-within-field",
+      "policy_narrative": "Allow access if the user is requesting access for \"reporting\" or \"marketing\".",
+      "expected_rego": "valid_intent {\n   input.context.intent == \"reporting\"\n}\n\nvalid_intent {\n   input.context.intent == \"marketing\"\n}\n\nallow {\n   valid_intent\n}"
+    },
+    {
+      "id": "TC072",
+      "pattern": "or-within-field",
+      "policy_narrative": "Allow access if the user is requesting access for \"modeling\" or \"reporting\".",
+      "expected_rego": "valid_intent {\n   input.context.intent == \"modeling\"\n}\n\nvalid_intent {\n   input.context.intent == \"reporting\"\n}\n\nallow {\n   valid_intent\n}"
+    },
+    {
+      "id": "TC073",
+      "pattern": "mixed-helper-rule",
+      "policy_narrative": "For any user in the \"data_science\" or \"data_engineering\" job family, allow access to any dataset whose data sensitivity is \"internal\" or \"public\" and whose intended purpose is \"modeling\".",
+      "expected_rego": "valid_job_family {\n   input.identity.job_family == \"data_science\"\n}\n\nvalid_job_family {\n   input.identity.job_family == \"data_engineering\"\n}\n\nvalid_sensitivity {\n   input.dataset.data_sensitivity == \"internal\"\n}\n\nvalid_sensitivity {\n   input.dataset.data_sensitivity == \"public\"\n}\n\nallow {\n   valid_job_family\n   valid_sensitivity\n   input.dataset.intended_purpose == \"modeling\"\n}"
+    },
+    {
+      "id": "TC074",
+      "pattern": "mixed-helper-rule",
+      "policy_narrative": "For any user in the \"finance\" or \"risk_management\" job family, allow access if the dataset contains PII and the user is requesting access for \"reporting\".",
+      "expected_rego": "valid_job_family {\n   input.identity.job_family == \"finance\"\n}\n\nvalid_job_family {\n   input.identity.job_family == \"risk_management\"\n}\n\nallow {\n   valid_job_family\n   input.dataset.contains_pii == true\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC075",
+      "pattern": "mixed-helper-rule",
+      "policy_narrative": "For any user in the \"marketing\" or \"data_science\" job family, allow access if the dataset intended purpose is \"marketing\" and the user is requesting access for \"marketing\".",
+      "expected_rego": "valid_job_family {\n   input.identity.job_family == \"marketing\"\n}\n\nvalid_job_family {\n   input.identity.job_family == \"data_science\"\n}\n\nallow {\n   valid_job_family\n   input.dataset.intended_purpose == \"marketing\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC076",
+      "pattern": "mixed-helper-rule",
+      "policy_narrative": "For any user in the \"retail_banking\" or \"credit_cards\" line of business, allow access to any dataset whose data sensitivity is \"internal\" or \"public\" when the user is requesting access for \"reporting\".",
+      "expected_rego": "valid_lob {\n   input.identity.line_of_business == \"retail_banking\"\n}\n\nvalid_lob {\n   input.identity.line_of_business == \"credit_cards\"\n}\n\nvalid_sensitivity {\n   input.dataset.data_sensitivity == \"internal\"\n}\n\nvalid_sensitivity {\n   input.dataset.data_sensitivity == \"public\"\n}\n\nallow {\n   valid_lob\n   valid_sensitivity\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC077",
+      "pattern": "mixed-helper-rule",
+      "policy_narrative": "For any user in the \"commercial_banking\" or \"enterprise_risk\" line of business, allow access if the dataset does not contain PII and the dataset intended purpose is \"modeling\".",
+      "expected_rego": "valid_lob {\n   input.identity.line_of_business == \"commercial_banking\"\n}\n\nvalid_lob {\n   input.identity.line_of_business == \"enterprise_risk\"\n}\n\nallow {\n   valid_lob\n   input.dataset.contains_pii == false\n   input.dataset.intended_purpose == \"modeling\"\n}"
+    },
+    {
+      "id": "TC078",
+      "pattern": "mixed-helper-rule",
+      "policy_narrative": "For any user in the \"data_science\" or \"marketing\" job family, allow access if the dataset data sensitivity is \"public\" and the user is requesting access for \"marketing\".",
+      "expected_rego": "valid_job_family {\n   input.identity.job_family == \"data_science\"\n}\n\nvalid_job_family {\n   input.identity.job_family == \"marketing\"\n}\n\nallow {\n   valid_job_family\n   input.dataset.data_sensitivity == \"public\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC079",
+      "pattern": "mixed-helper-rule",
+      "policy_narrative": "For any user in the \"finance\" or \"data_engineering\" job family, allow access if the dataset data sensitivity is \"internal\" and the dataset intended purpose is \"reporting\".",
+      "expected_rego": "valid_job_family {\n   input.identity.job_family == \"finance\"\n}\n\nvalid_job_family {\n   input.identity.job_family == \"data_engineering\"\n}\n\nallow {\n   valid_job_family\n   input.dataset.data_sensitivity == \"internal\"\n   input.dataset.intended_purpose == \"reporting\"\n}"
+    },
+    {
+      "id": "TC080",
+      "pattern": "mixed-helper-rule",
+      "policy_narrative": "For any user in the \"risk_management\" or \"data_science\" job family, allow access if the dataset contains PII and the dataset intended purpose is \"reporting\".",
+      "expected_rego": "valid_job_family {\n   input.identity.job_family == \"risk_management\"\n}\n\nvalid_job_family {\n   input.identity.job_family == \"data_science\"\n}\n\nallow {\n   valid_job_family\n   input.dataset.contains_pii == true\n   input.dataset.intended_purpose == \"reporting\"\n}"
+    },
+    {
+      "id": "TC081",
+      "pattern": "mixed-helper-rule",
+      "policy_narrative": "For any user in the \"credit_cards\" or \"marketing\" line of business, allow access if the dataset intended purpose is \"marketing\" and the user is requesting access for \"marketing\".",
+      "expected_rego": "valid_lob {\n   input.identity.line_of_business == \"credit_cards\"\n}\n\nvalid_lob {\n   input.identity.line_of_business == \"marketing\"\n}\n\nallow {\n   valid_lob\n   input.dataset.intended_purpose == \"marketing\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC082",
+      "pattern": "mixed-helper-rule",
+      "policy_narrative": "For any user in the \"retail_banking\" or \"commercial_banking\" line of business, allow access if the dataset data sensitivity is \"confidential\" and the user is requesting access for \"reporting\".",
+      "expected_rego": "valid_lob {\n   input.identity.line_of_business == \"retail_banking\"\n}\n\nvalid_lob {\n   input.identity.line_of_business == \"commercial_banking\"\n}\n\nallow {\n   valid_lob\n   input.dataset.data_sensitivity == \"confidential\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC083",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"data_science\" job family, is in the \"retail_banking\" line of business, the dataset data sensitivity is \"internal\", the dataset does not contain PII, the dataset intended purpose is \"modeling\", and the user is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_science\"\n   input.identity.line_of_business == \"retail_banking\"\n   input.dataset.data_sensitivity == \"internal\"\n   input.dataset.contains_pii == false\n   input.dataset.intended_purpose == \"modeling\"\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC084",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"data_engineering\" job family, is in the \"credit_cards\" line of business, the dataset data sensitivity is \"public\", the dataset does not contain PII, the dataset intended purpose is \"reporting\", and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_engineering\"\n   input.identity.line_of_business == \"credit_cards\"\n   input.dataset.data_sensitivity == \"public\"\n   input.dataset.contains_pii == false\n   input.dataset.intended_purpose == \"reporting\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC085",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"finance\" job family, is in the \"commercial_banking\" line of business, the dataset data sensitivity is \"confidential\", the dataset contains PII, the dataset intended purpose is \"reporting\", and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"finance\"\n   input.identity.line_of_business == \"commercial_banking\"\n   input.dataset.data_sensitivity == \"confidential\"\n   input.dataset.contains_pii == true\n   input.dataset.intended_purpose == \"reporting\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC086",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"marketing\" job family, is in the \"marketing\" line of business, the dataset data sensitivity is \"public\", the dataset does not contain PII, the dataset intended purpose is \"marketing\", and the user is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n   input.identity.line_of_business == \"marketing\"\n   input.dataset.data_sensitivity == \"public\"\n   input.dataset.contains_pii == false\n   input.dataset.intended_purpose == \"marketing\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC087",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"risk_management\" job family, is in the \"enterprise_risk\" line of business, the dataset data sensitivity is \"internal\", the dataset contains PII, the dataset intended purpose is \"reporting\", and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"risk_management\"\n   input.identity.line_of_business == \"enterprise_risk\"\n   input.dataset.data_sensitivity == \"internal\"\n   input.dataset.contains_pii == true\n   input.dataset.intended_purpose == \"reporting\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC088",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"data_science\" job family, is in the \"credit_cards\" line of business, the dataset data sensitivity is \"confidential\", the dataset contains PII, the dataset intended purpose is \"modeling\", and the user is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_science\"\n   input.identity.line_of_business == \"credit_cards\"\n   input.dataset.data_sensitivity == \"confidential\"\n   input.dataset.contains_pii == true\n   input.dataset.intended_purpose == \"modeling\"\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC089",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"finance\" job family, is in the \"retail_banking\" line of business, the dataset data sensitivity is \"internal\", the dataset does not contain PII, the dataset intended purpose is \"reporting\", and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"finance\"\n   input.identity.line_of_business == \"retail_banking\"\n   input.dataset.data_sensitivity == \"internal\"\n   input.dataset.contains_pii == false\n   input.dataset.intended_purpose == \"reporting\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC090",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"marketing\" job family, is in the \"commercial_banking\" line of business, the dataset data sensitivity is \"internal\", the dataset does not contain PII, the dataset intended purpose is \"marketing\", and the user is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n   input.identity.line_of_business == \"commercial_banking\"\n   input.dataset.data_sensitivity == \"internal\"\n   input.dataset.contains_pii == false\n   input.dataset.intended_purpose == \"marketing\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC091",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"data_engineering\" job family, is in the \"enterprise_risk\" line of business, the dataset data sensitivity is \"public\", the dataset does not contain PII, the dataset intended purpose is \"modeling\", and the user is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_engineering\"\n   input.identity.line_of_business == \"enterprise_risk\"\n   input.dataset.data_sensitivity == \"public\"\n   input.dataset.contains_pii == false\n   input.dataset.intended_purpose == \"modeling\"\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC092",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"risk_management\" job family, is in the \"credit_cards\" line of business, the dataset data sensitivity is \"confidential\", the dataset contains PII, the dataset intended purpose is \"reporting\", and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"risk_management\"\n   input.identity.line_of_business == \"credit_cards\"\n   input.dataset.data_sensitivity == \"confidential\"\n   input.dataset.contains_pii == true\n   input.dataset.intended_purpose == \"reporting\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC093",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"data_science\" job family, is in the \"marketing\" line of business, the dataset data sensitivity is \"public\", the dataset does not contain PII, the dataset intended purpose is \"marketing\", and the user is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_science\"\n   input.identity.line_of_business == \"marketing\"\n   input.dataset.data_sensitivity == \"public\"\n   input.dataset.contains_pii == false\n   input.dataset.intended_purpose == \"marketing\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC094",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"finance\" job family, is in the \"enterprise_risk\" line of business, the dataset data sensitivity is \"internal\", the dataset contains PII, the dataset intended purpose is \"reporting\", and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"finance\"\n   input.identity.line_of_business == \"enterprise_risk\"\n   input.dataset.data_sensitivity == \"internal\"\n   input.dataset.contains_pii == true\n   input.dataset.intended_purpose == \"reporting\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC095",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"data_engineering\" job family, is in the \"retail_banking\" line of business, the dataset data sensitivity is \"internal\", the dataset does not contain PII, the dataset intended purpose is \"modeling\", and the user is requesting access for \"modeling\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"data_engineering\"\n   input.identity.line_of_business == \"retail_banking\"\n   input.dataset.data_sensitivity == \"internal\"\n   input.dataset.contains_pii == false\n   input.dataset.intended_purpose == \"modeling\"\n   input.context.intent == \"modeling\"\n}"
+    },
+    {
+      "id": "TC096",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"marketing\" job family, is in the \"credit_cards\" line of business, the dataset data sensitivity is \"public\", the dataset does not contain PII, the dataset intended purpose is \"marketing\", and the user is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n   input.identity.line_of_business == \"credit_cards\"\n   input.dataset.data_sensitivity == \"public\"\n   input.dataset.contains_pii == false\n   input.dataset.intended_purpose == \"marketing\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC097",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"risk_management\" job family, is in the \"commercial_banking\" line of business, the dataset data sensitivity is \"confidential\", the dataset contains PII, the dataset intended purpose is \"reporting\", and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"risk_management\"\n   input.identity.line_of_business == \"commercial_banking\"\n   input.dataset.data_sensitivity == \"confidential\"\n   input.dataset.contains_pii == true\n   input.dataset.intended_purpose == \"reporting\"\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC098",
+      "pattern": "mixed-helper-rule",
+      "policy_narrative": "For any user in the \"data_science\" or \"risk_management\" job family, allow access to any dataset whose data sensitivity is \"internal\" or \"confidential\" when the dataset contains PII and the user is requesting access for \"reporting\".",
+      "expected_rego": "valid_job_family {\n   input.identity.job_family == \"data_science\"\n}\n\nvalid_job_family {\n   input.identity.job_family == \"risk_management\"\n}\n\nvalid_sensitivity {\n   input.dataset.data_sensitivity == \"internal\"\n}\n\nvalid_sensitivity {\n   input.dataset.data_sensitivity == \"confidential\"\n}\n\nallow {\n   valid_job_family\n   valid_sensitivity\n   input.dataset.contains_pii == true\n   input.context.intent == \"reporting\"\n}"
+    },
+    {
+      "id": "TC099",
+      "pattern": "all-fields",
+      "policy_narrative": "Allow access if the user is in the \"marketing\" job family, is in the \"marketing\" line of business, the dataset data sensitivity is \"public\", the dataset does not contain PII, the dataset intended purpose is \"marketing\", and the user is requesting access for \"marketing\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n   input.identity.line_of_business == \"marketing\"\n   input.dataset.data_sensitivity == \"public\"\n   input.dataset.contains_pii == false\n   input.dataset.intended_purpose == \"marketing\"\n   input.context.intent == \"marketing\"\n}"
+    },
+    {
+      "id": "TC100",
+      "pattern": "identity-dataset-context",
+      "policy_narrative": "Allow access if the user is in the \"finance\" job family, the dataset intended purpose is \"reporting\", and the user is requesting access for \"reporting\".",
+      "expected_rego": "allow {\n   input.identity.job_family == \"finance\"\n   input.dataset.intended_purpose == \"reporting\"\n   input.context.intent == \"reporting\"\n}"
+    }
+  ]
+}
