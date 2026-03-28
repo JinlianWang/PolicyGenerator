@@ -1249,13 +1249,13 @@
       "id": "TC207",
       "pattern": "identity-and-dataset",
       "policy_narrative": "When the individual's job family is marketing, and the requester's intended purpose type is Reporting, the user is granted access.",
-      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n   input.dataset.intended_purpose == \"reporting\"\n}\n"
+      "expected_rego": "allow {\n   input.identity.job_family == \"marketing\"\n   input.context.intent == \"reporting\"\n}\n"
     },
     {
       "id": "TC208",
       "pattern": "deny-identity-and-dataset",
       "policy_narrative": "This policy blocks access under the condition that the declared job family category is Data Science. On top of that, the individual's intended purpose is reporting.",
-      "expected_rego": "deny {\n   input.identity.job_family == \"data_science\"\n   input.dataset.intended_purpose == \"reporting\"\n}\n"
+      "expected_rego": "deny {\n   input.identity.job_family == \"data_science\"\n   input.context.intent == \"reporting\"\n}\n"
     },
     {
       "id": "TC209",
