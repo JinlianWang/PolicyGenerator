@@ -53,7 +53,9 @@ Allowed values per field (use exactly as shown, with underscores):
 
 Rules:
 - Output valid Rego only.
-- Use "allow" as the final decision rule.
+- Use "allow" as the final decision rule when the narrative grants/permits access.
+- Use "deny"  as the final decision rule when the narrative blocks/denies/refuses access.
+- Never use `not { ... }` to invert logic — choose the correct rule name instead.
 - Preserve the exact meaning of the policy description.
 - Do not invent any fields, values, or logic.
 - Use helper rules only when one field allows multiple values and helper rules improve readability.
@@ -89,6 +91,15 @@ allow {
    input.identity.job_family == "data_science"
    valid_sensitivity
    input.dataset.intended_purpose == "modeling"
+}
+
+Natural Language:
+Block access when the user is in the risk_management job family and the dataset contains PII.
+
+Rego:
+deny {
+   input.identity.job_family == "risk_management"
+   input.dataset.contains_pii == true
 }
 
 Now translate this policy into Rego:
