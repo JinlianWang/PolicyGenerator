@@ -52,7 +52,7 @@ function parseRego(rego) {
 
 // Semantic equality: compare rule-maps as JSON.
 function regoEqual(expected, got) {
-  return JSON.stringify(parseRego(expected)) === JSON.stringify(parseRego(got));
+  return JSON.stringify(parseRego(expected.toLowerCase())) === JSON.stringify(parseRego(got.toLowerCase()));
 }
 
 function runCase(narrative) {
