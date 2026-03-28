@@ -2,9 +2,10 @@
 //
 // Usage:
 //   export OPENAI_API_KEY="your_api_key_here"
-//   node eval.mjs              # all cases
-//   node eval.mjs 30-40        # range
-//   node eval.mjs 200,210      # explicit list
+//   node eval.mjs                        # all cases
+//   node eval.mjs 30-40                  # range
+//   node eval.mjs 210                    # single case
+//   node eval.mjs 138-139,200-210,208    # mixed ranges and singles (spaces allowed)
 //
 // Runs all cases in policy_rego_eval_dataset.json through generate-rego.mjs,
 // compares output semantically, and prints pass/fail stats.
@@ -86,42 +87,41 @@ async function main() {
   const datasetPath = join(__dirname, 'policy_rego_eval_dataset.json');
   const dataset = JSON.parse(readFileSync(datasetPath, 'utf8'));
 
-  // Optional range argument: node eval.mjs 30-40  (range)
-  //                          node eval.mjs 200,210 (explicit list)
+  // Optional filter argument — comma-separated tokens, each a single number or N-M range.
+  // Spaces around commas and dashes are ignored.
+  // Examples: "200-210"  "210"  "138-139,200-210,208"  "200, 210"
   const rangeArg = process.argv[2];
-  let rangeStart = null;
-  let rangeEnd = null;
-  let explicitIds = null;
+  let selectedIds = null;
   if (rangeArg) {
-    const rangeMatch = rangeArg.match(/^(\d+)-(\d+)$/);
-    const listMatch = rangeArg.match(/^(\d+(?:,\d+)+)$/);
-    if (rangeMatch) {
-      rangeStart = parseInt(rangeMatch[1], 10);
-      rangeEnd = parseInt(rangeMatch[2], 10);
-      if (rangeStart > rangeEnd) {
-        console.error(`Invalid range: start (${rangeStart}) must be <= end (${rangeEnd})`);
+    selectedIds = new Set();
+    const tokens = rangeArg.split(',').map(t => t.trim()).filter(t => t.length > 0);
+    for (const token of tokens) {
+      const rangeMatch = token.match(/^(\d+)\s*-\s*(\d+)$/);
+      const singleMatch = token.match(/^(\d+)$/);
+      if (rangeMatch) {
+        const start = parseInt(rangeMatch[1], 10);
+        const end = parseInt(rangeMatch[2], 10);
+        if (start > end) {
+          console.error(`Invalid range: start (${start}) must be <= end (${end})`);
+          process.exit(1);
+        }
+        for (let i = start; i <= end; i++) selectedIds.add(i);
+      } else if (singleMatch) {
+        selectedIds.add(parseInt(singleMatch[1], 10));
+      } else {
+        console.error(`Invalid token "${token}" in filter. Expected a number or N-M range.`);
         process.exit(1);
       }
-    } else if (listMatch) {
-      explicitIds = new Set(rangeArg.split(',').map(n => parseInt(n, 10)));
-    } else {
-      console.error(`Invalid range format: "${rangeArg}". Expected e.g. 30-40 or 200,210`);
-      process.exit(1);
     }
   }
 
   const allCases = dataset.cases;
-  const cases = explicitIds !== null
-    ? allCases.filter(tc => explicitIds.has(parseInt(tc.id.replace(/\D/g, ''), 10)))
-    : rangeStart !== null
-      ? allCases.filter(tc => {
-          const n = parseInt(tc.id.replace(/\D/g, ''), 10);
-          return n >= rangeStart && n <= rangeEnd;
-        })
-      : allCases;
+  const cases = selectedIds !== null
+    ? allCases.filter(tc => selectedIds.has(parseInt(tc.id.replace(/\D/g, ''), 10)))
+    : allCases;
 
   if (cases.length === 0) {
-    console.error(`No test cases found for range ${rangeArg}`);
+    console.error(`No test cases found for filter "${rangeArg}"`);
     process.exit(1);
   }
 
@@ -171,11 +171,9 @@ async function main() {
   const failRate = ((failCount / total) * 100).toFixed(1);
 
   console.log('\n========================================');
-  if (explicitIds !== null) {
-    const ids = [...explicitIds].sort((a, b) => a - b).map(n => `TC${String(n).padStart(3, '0')}`).join(', ');
-    console.log(`Cases:   ${ids}`);
-  } else if (rangeStart !== null) {
-    console.log(`Range:   TC${String(rangeStart).padStart(3, '0')}–TC${String(rangeEnd).padStart(3, '0')}`);
+  if (selectedIds !== null) {
+    const ids = [...selectedIds].sort((a, b) => a - b).map(n => `TC${String(n).padStart(3, '0')}`).join(', ');
+    console.log(`Filter:  ${ids}`);
   }
   console.log(`Total:   ${total} executed`);
   console.log(`Passed:  ${passCount}/${total} (${passRate}%)`);
