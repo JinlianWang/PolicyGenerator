@@ -90,7 +90,7 @@ function runCase(narrative) {
 async function main() {
   // Parse --dataset <path> flag from argv, leaving remaining args for the filter.
   const args = process.argv.slice(2);
-  let datasetPath = join(__dirname, 'policy_rego_eval_dataset.json');
+  let datasetPath = join(__dirname, 'eval-dataset.json');
   const verbose = args.includes('--verbose');
   if (verbose) args.splice(args.indexOf('--verbose'), 1);
 

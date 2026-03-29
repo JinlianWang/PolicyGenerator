@@ -1,0 +1,577 @@
+iMac:PolicyGenerator jinlianwang$ node eval.mjs --dataset eval3.json --narrative-field new_narrative
+[TC126] PASS  identity-and-dataset
+[TC127] PASS  identity-and-dataset
+[TC128] PASS  identity-and-dataset
+[TC129] PASS  identity-and-dataset
+[TC130] PASS  identity-dataset-context-boolean
+[TC131] PASS  identity-dataset-context-boolean
+[TC132] PASS  identity-dataset-context-boolean
+[TC133] PASS  identity-dataset-context-boolean
+[TC134] PASS  identity-dataset-context-boolean
+[TC135] PASS  identity-dataset-context-boolean
+[TC136] FAIL  or-within-field
+  Narrative:
+    Marketing or risk management people? Either way, they're in.
+
+  Expected Rego:
+    valid_job_family {
+    input.identity.job_family == "marketing"
+    }
+    valid_job_family {
+    input.identity.job_family == "risk_management"
+    }
+    allow {
+    valid_job_family
+    }
+
+  Got:
+    allow {
+    input.identity.job_family == "marketing"
+    }
+    allow {
+    input.identity.job_family == "risk_management"
+    }
+
+[TC137] PASS  or-within-field
+[TC138] PASS  or-within-field
+[TC139] PASS  or-within-field
+[TC140] PASS  or-within-field
+[TC141] PASS  mixed-helper-rule
+[TC142] FAIL  mixed-helper-rule
+  Narrative:
+    Enterprise risk or marketing people doing modeling with no PII — they're good.
+
+  Expected Rego:
+    valid_line_of_business {
+    input.identity.line_of_business == "enterprise_risk"
+    }
+    valid_line_of_business {
+    input.identity.line_of_business == "marketing"
+    }
+    allow {
+    valid_line_of_business
+    input.dataset.contains_pii == false
+    input.context.intent == "modeling"
+    }
+
+  Got:
+    valid_job_family {
+    input.identity.job_family == "risk_management"
+    }
+    valid_job_family {
+    input.identity.job_family == "marketing"
+    }
+    allow {
+    valid_job_family
+    input.context.intent == "modeling"
+    input.dataset.contains_pii == false
+    }
+
+[TC143] PASS  mixed-helper-rule
+[TC144] FAIL  mixed-helper-rule
+  Narrative:
+    Retail banking or enterprise risk people reporting on public or confidential data with PII — they can have it.
+
+  Expected Rego:
+    valid_line_of_business {
+    input.identity.line_of_business == "retail_banking"
+    }
+    valid_line_of_business {
+    input.identity.line_of_business == "enterprise_risk"
+    }
+    valid_sensitivity {
+    input.dataset.data_sensitivity == "public"
+    }
+    valid_sensitivity {
+    input.dataset.data_sensitivity == "confidential"
+    }
+    allow {
+    valid_line_of_business
+    valid_sensitivity
+    input.dataset.contains_pii == true
+    input.context.intent == "reporting"
+    }
+
+  Got:
+    valid_lob {
+    input.identity.line_of_business == "retail_banking"
+    }
+    valid_lob {
+    input.identity.line_of_business == "enterprise_risk"
+    }
+    valid_sensitivity {
+    input.dataset.data_sensitivity == "public"
+    }
+    valid_sensitivity {
+    input.dataset.data_sensitivity == "confidential"
+    }
+    allow {
+    valid_lob
+    input.context.intent == "reporting"
+    valid_sensitivity
+    input.dataset.contains_pii == true
+    }
+
+[TC145] PASS  mixed-helper-rule
+[TC146] PASS  dataset-purpose-and-context
+[TC147] FAIL  dataset-purpose-and-context
+  Narrative:
+    Reporting data with no PII — let them access it.
+
+  Expected Rego:
+    allow {
+    input.dataset.intended_purpose == "reporting"
+    input.dataset.contains_pii == false
+    }
+
+  Got:
+    allow {
+    input.context.intent == "reporting"
+    input.dataset.contains_pii == false
+    }
+
+[TC148] PASS  dataset-purpose-and-context
+[TC149] FAIL  dataset-purpose-and-context
+  Narrative:
+    Marketing data that's public — sure, give them access.
+
+  Expected Rego:
+    allow {
+    input.dataset.intended_purpose == "marketing"
+    input.dataset.data_sensitivity == "public"
+    }
+
+  Got:
+    allow {
+    input.identity.job_family == "marketing"
+    input.dataset.data_sensitivity == "public"
+    }
+
+[TC150] PASS  dataset-purpose-and-context
+[TC151] PASS  deny-single-condition
+[TC152] PASS  deny-single-condition
+[TC153] PASS  deny-single-condition
+[TC154] PASS  deny-single-condition
+[TC155] PASS  deny-single-condition
+[TC156] PASS  deny-single-condition
+[TC157] PASS  deny-single-condition
+[TC158] PASS  deny-single-condition
+[TC159] PASS  deny-single-condition
+[TC160] PASS  deny-single-condition
+[TC161] PASS  deny-boolean-field
+[TC162] PASS  deny-boolean-field
+[TC163] PASS  deny-boolean-field
+[TC164] PASS  deny-boolean-field
+[TC165] PASS  deny-boolean-field
+[TC166] PASS  deny-boolean-field
+[TC167] PASS  deny-boolean-field
+[TC168] PASS  deny-boolean-field
+[TC169] PASS  deny-identity-and-context
+[TC170] PASS  deny-identity-and-context
+[TC171] PASS  deny-identity-and-context
+[TC172] PASS  deny-identity-and-context
+[TC173] PASS  deny-identity-and-context
+[TC174] PASS  deny-identity-and-context
+[TC175] PASS  deny-identity-and-context
+[TC176] PASS  deny-identity-and-context
+[TC177] PASS  deny-identity-and-dataset
+[TC178] PASS  deny-identity-and-dataset
+[TC179] PASS  deny-identity-and-dataset
+[TC180] PASS  deny-identity-and-dataset
+[TC181] PASS  deny-identity-and-dataset
+[TC182] PASS  deny-identity-and-dataset
+[TC183] PASS  deny-identity-and-dataset
+[TC184] FAIL  deny-or-within-field
+  Narrative:
+    Marketing or data science people? Either way, denied.
+
+  Expected Rego:
+    restricted_job_family {
+    input.identity.job_family == "marketing"
+    }
+    restricted_job_family {
+    input.identity.job_family == "data_science"
+    }
+    deny {
+    restricted_job_family
+    }
+
+  Got:
+    deny {
+    input.identity.job_family == "marketing"
+    }
+    deny {
+    input.identity.job_family == "data_science"
+    }
+
+[TC185] FAIL  deny-or-within-field
+  Narrative:
+    Finance or data engineering — both get blocked.
+
+  Expected Rego:
+    restricted_job_family {
+    input.identity.job_family == "finance"
+    }
+    restricted_job_family {
+    input.identity.job_family == "data_engineering"
+    }
+    deny {
+    restricted_job_family
+    }
+
+  Got:
+    deny {
+    input.identity.job_family == "finance"
+    }
+    deny {
+    input.identity.job_family == "data_engineering"
+    }
+
+[TC186] FAIL  deny-or-within-field
+  Narrative:
+    Credit cards or commercial banking team? No access for either.
+
+  Expected Rego:
+    restricted_lob {
+    input.identity.line_of_business == "credit_cards"
+    }
+    restricted_lob {
+    input.identity.line_of_business == "commercial_banking"
+    }
+    deny {
+    restricted_lob
+    }
+
+  Got:
+    deny {
+    input.identity.line_of_business == "credit_cards"
+    }
+    deny {
+    input.identity.line_of_business == "commercial_banking"
+    }
+
+[TC187] FAIL  deny-or-within-field
+  Narrative:
+    Internal or confidential data — denied either way.
+
+  Expected Rego:
+    restricted_sensitivity {
+    input.dataset.data_sensitivity == "internal"
+    }
+    restricted_sensitivity {
+    input.dataset.data_sensitivity == "confidential"
+    }
+    deny {
+    restricted_sensitivity
+    }
+
+  Got:
+    deny {
+    input.dataset.data_sensitivity == "internal"
+    }
+    deny {
+    input.dataset.data_sensitivity == "confidential"
+    }
+
+[TC188] FAIL  deny-or-within-field
+  Narrative:
+    Data meant for modeling or marketing — block it.
+
+  Expected Rego:
+    restricted_purpose {
+    input.dataset.intended_purpose == "modeling"
+    }
+    restricted_purpose {
+    input.dataset.intended_purpose == "marketing"
+    }
+    deny {
+    restricted_purpose
+    }
+
+  Got:
+    deny {
+    input.dataset.intended_purpose == "modeling"
+    }
+    deny {
+    input.dataset.intended_purpose == "marketing"
+    }
+
+[TC189] FAIL  deny-or-within-field
+  Narrative:
+    Modeling or marketing intent — both get shut down.
+
+  Expected Rego:
+    restricted_intent {
+    input.context.intent == "modeling"
+    }
+    restricted_intent {
+    input.context.intent == "marketing"
+    }
+    deny {
+    restricted_intent
+    }
+
+  Got:
+    deny {
+    input.context.intent == "modeling"
+    }
+    deny {
+    input.context.intent == "marketing"
+    }
+
+[TC190] FAIL  deny-or-within-field
+  Narrative:
+    Retail banking or enterprise risk team — access denied for both.
+
+  Expected Rego:
+    restricted_lob {
+    input.identity.line_of_business == "retail_banking"
+    }
+    restricted_lob {
+    input.identity.line_of_business == "enterprise_risk"
+    }
+    deny {
+    restricted_lob
+    }
+
+  Got:
+    deny {
+    input.identity.line_of_business == "retail_banking"
+    }
+    deny {
+    input.identity.line_of_business == "enterprise_risk"
+    }
+
+[TC191] FAIL  deny-mixed-helper-rule
+  Narrative:
+    Marketing or data science people with confidential data — no way.
+
+  Expected Rego:
+    restricted_job_family {
+    input.identity.job_family == "marketing"
+    }
+    restricted_job_family {
+    input.identity.job_family == "data_science"
+    }
+    deny {
+    restricted_job_family
+    input.dataset.data_sensitivity == "confidential"
+    }
+
+  Got:
+    deny {
+    input.dataset.data_sensitivity == "confidential"
+    input.identity.job_family == "marketing"
+    }
+    deny {
+    input.dataset.data_sensitivity == "confidential"
+    input.identity.job_family == "data_science"
+    }
+
+[TC192] FAIL  deny-mixed-helper-rule
+  Narrative:
+    Finance or risk management folks doing marketing on data with PII — that's blocked.
+
+  Expected Rego:
+    restricted_job_family {
+    input.identity.job_family == "finance"
+    }
+    restricted_job_family {
+    input.identity.job_family == "risk_management"
+    }
+    deny {
+    restricted_job_family
+    input.dataset.contains_pii == true
+    input.context.intent == "marketing"
+    }
+
+  Got:
+    deny {
+    input.dataset.contains_pii == true
+    input.context.intent == "marketing"
+    valid_job_family
+    }
+    valid_job_family {
+    input.identity.job_family == "finance"
+    }
+    valid_job_family {
+    input.identity.job_family == "risk_management"
+    }
+
+[TC193] FAIL  deny-mixed-helper-rule
+  Narrative:
+    Credit cards or marketing team with internal or confidential data — denied.
+
+  Expected Rego:
+    restricted_lob {
+    input.identity.line_of_business == "credit_cards"
+    }
+    restricted_lob {
+    input.identity.line_of_business == "marketing"
+    }
+    restricted_sensitivity {
+    input.dataset.data_sensitivity == "internal"
+    }
+    restricted_sensitivity {
+    input.dataset.data_sensitivity == "confidential"
+    }
+    deny {
+    restricted_lob
+    restricted_sensitivity
+    }
+
+  Got:
+    valid_lob {
+    input.identity.line_of_business == "credit_cards"
+    }
+    valid_lob {
+    input.identity.line_of_business == "marketing"
+    }
+    valid_sensitivity {
+    input.dataset.data_sensitivity == "internal"
+    }
+    valid_sensitivity {
+    input.dataset.data_sensitivity == "confidential"
+    }
+    deny {
+    valid_lob
+    valid_sensitivity
+    }
+
+[TC194] FAIL  deny-mixed-helper-rule
+  Narrative:
+    Data engineering or marketing people with confidential data that has PII — nope.
+
+  Expected Rego:
+    restricted_job_family {
+    input.identity.job_family == "data_engineering"
+    }
+    restricted_job_family {
+    input.identity.job_family == "marketing"
+    }
+    deny {
+    restricted_job_family
+    input.dataset.data_sensitivity == "confidential"
+    input.dataset.contains_pii == true
+    }
+
+  Got:
+    confidential_job_family {
+    input.identity.job_family == "data_engineering"
+    }
+    confidential_job_family {
+    input.identity.job_family == "marketing"
+    }
+    deny {
+    confidential_job_family
+    input.dataset.data_sensitivity == "confidential"
+    input.dataset.contains_pii == true
+    }
+
+[TC195] FAIL  deny-mixed-helper-rule
+  Narrative:
+    Retail or commercial banking people doing marketing on confidential data — blocked.
+
+  Expected Rego:
+    restricted_lob {
+    input.identity.line_of_business == "retail_banking"
+    }
+    restricted_lob {
+    input.identity.line_of_business == "commercial_banking"
+    }
+    deny {
+    restricted_lob
+    input.dataset.data_sensitivity == "confidential"
+    input.context.intent == "marketing"
+    }
+
+  Got:
+    valid_lob {
+    input.identity.line_of_business == "retail_banking"
+    }
+    valid_lob {
+    input.identity.line_of_business == "commercial_banking"
+    }
+    deny {
+    valid_lob
+    input.context.intent == "marketing"
+    input.dataset.data_sensitivity == "confidential"
+    }
+
+[TC196] PASS  deny-all-fields
+[TC197] PASS  deny-all-fields
+[TC198] PASS  deny-all-fields
+[TC199] PASS  deny-all-fields
+[TC200] PASS  deny-all-fields
+[TC201] PASS  single-condition
+[TC202] FAIL  deny-single-condition
+  Narrative:
+    If it's for marketing, block it.
+
+  Expected Rego:
+    deny {
+    input.dataset.intended_purpose == "marketing"
+    }
+
+  Got:
+    deny {
+    input.context.intent == "marketing"
+    }
+    deny {
+    input.dataset.intended_purpose == "marketing"
+    }
+    deny {
+    input.identity.line_of_business == "marketing"
+    }
+
+[TC203] PASS  boolean-field
+[TC204] PASS  deny-boolean-field
+[TC205] PASS  identity-and-context
+[TC206] PASS  deny-identity-and-context
+[TC207] PASS  identity-and-dataset
+[TC208] PASS  deny-identity-and-dataset
+[TC209] PASS  identity-dataset-context-boolean
+[TC210] FAIL  deny-identity-dataset-context-boolean
+  Narrative:
+    Finance folks doing reporting on modeling data with no PII — that's a no.
+
+  Expected Rego:
+    deny {
+    input.identity.job_family == "finance"
+    input.dataset.intended_purpose == "reporting"
+    input.context.intent == "modeling"
+    input.dataset.contains_pii == false
+    }
+
+  Got:
+    deny {
+    input.identity.job_family == "finance"
+    input.context.intent == "reporting"
+    input.dataset.intended_purpose == "modeling"
+    input.dataset.contains_pii == false
+    }
+
+
+========================================
+Total:   85 executed
+Passed:  66/85 (77.6%)
+Failed:  19/85 (22.4%)
+
+By pattern:
+  identity-and-dataset                  :  5/5 (100.0%)
+  identity-dataset-context-boolean      :  7/7 (100.0%)
+  or-within-field                       :  4/5 (80.0%)
+  mixed-helper-rule                     :  3/5 (60.0%)
+  dataset-purpose-and-context           :  3/5 (60.0%)
+  deny-single-condition                 : 10/11 (90.9%)
+  deny-boolean-field                    :  9/9 (100.0%)
+  deny-identity-and-context             :  9/9 (100.0%)
+  deny-identity-and-dataset             :  8/8 (100.0%)
+  deny-or-within-field                  :  0/7 (0.0%)
+  deny-mixed-helper-rule                :  0/5 (0.0%)
+  deny-all-fields                       :  5/5 (100.0%)
+  single-condition                      :  1/1 (100.0%)
+  boolean-field                         :  1/1 (100.0%)
+  identity-and-context                  :  1/1 (100.0%)
+  deny-identity-dataset-context-boolean :  0/1 (0.0%)
+========================================
