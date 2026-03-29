@@ -158,9 +158,14 @@ async function main() {
     }
   }
 
+  // Translate each selected number into the canonical TC id string used in the dataset.
+  const selectedTcIds = selectedIds !== null
+    ? new Set([...selectedIds].map(n => `TC${String(n).padStart(3, '0')}`))
+    : null;
+
   const allCases = dataset.cases;
-  const cases = selectedIds !== null
-    ? allCases.filter(tc => selectedIds.has(parseInt(tc.id.replace(/\D/g, ''), 10)))
+  const cases = selectedTcIds !== null
+    ? allCases.filter(tc => selectedTcIds.has(tc.id))
     : allCases;
 
   if (cases.length === 0) {
@@ -225,8 +230,8 @@ async function main() {
   const failRate = ((failCount / total) * 100).toFixed(1);
 
   console.log('\n========================================');
-  if (selectedIds !== null) {
-    const ids = [...selectedIds].sort((a, b) => a - b).map(n => `TC${String(n).padStart(3, '0')}`).join(', ');
+  if (selectedTcIds !== null) {
+    const ids = [...selectedTcIds].sort().join(', ');
     console.log(`Filter:  ${ids}`);
   }
   console.log(`Total:   ${total} executed`);
