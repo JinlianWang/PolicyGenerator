@@ -8,6 +8,7 @@
 //   node eval.mjs 138-139,200-210,208                    # mixed ranges and singles (spaces allowed)
 //   node eval.mjs --dataset my.json                      # custom dataset, all cases
 //   node eval.mjs --dataset my.json 200-210              # custom dataset + filter
+//   node eval.mjs --verbose                              # print narrative + Rego for passing cases too
 //
 // Runs all cases in policy_rego_eval_dataset.json (or --dataset file) through generate-rego.mjs,
 // compares output semantically, and prints pass/fail stats.
@@ -89,6 +90,9 @@ async function main() {
   // Parse --dataset <path> flag from argv, leaving remaining args for the filter.
   const args = process.argv.slice(2);
   let datasetPath = join(__dirname, 'policy_rego_eval_dataset.json');
+  const verbose = args.includes('--verbose');
+  if (verbose) args.splice(args.indexOf('--verbose'), 1);
+
   const datasetFlagIdx = args.indexOf('--dataset');
   if (datasetFlagIdx !== -1) {
     const customPath = args[datasetFlagIdx + 1];
@@ -167,6 +171,11 @@ async function main() {
       passed.push({ id, pattern });
       patternStats[pattern].pass++;
       console.log(`[${id}] PASS  ${pattern}`);
+      if (verbose) {
+        const indent = lines => lines.split('\n').map(l => '    ' + l).join('\n');
+        console.log(`  Narrative:\n    ${policy_narrative}\n`);
+        console.log(`  Rego:\n${indent(normalize(output))}\n`);
+      }
     } else {
       const normalizedExpected = normalize(expected_rego);
       const normalizedGot = normalize(output);
