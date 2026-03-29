@@ -9,6 +9,7 @@
 //   node eval.mjs --dataset my.json                      # custom dataset, all cases
 //   node eval.mjs --dataset my.json 200-210              # custom dataset + filter
 //   node eval.mjs --verbose                              # print narrative + Rego for passing cases too
+//   node eval.mjs --narrative-field alt_narrative        # use a different field as the input narrative
 //
 // Runs all cases in policy_rego_eval_dataset.json (or --dataset file) through generate-rego.mjs,
 // compares output semantically, and prints pass/fail stats.
@@ -93,6 +94,18 @@ async function main() {
   const verbose = args.includes('--verbose');
   if (verbose) args.splice(args.indexOf('--verbose'), 1);
 
+  let narrativeField = 'policy_narrative';
+  const narrativeFieldIdx = args.indexOf('--narrative-field');
+  if (narrativeFieldIdx !== -1) {
+    const fieldName = args[narrativeFieldIdx + 1];
+    if (!fieldName || fieldName.startsWith('-')) {
+      console.error('--narrative-field requires a field name argument');
+      process.exit(1);
+    }
+    narrativeField = fieldName;
+    args.splice(narrativeFieldIdx, 2);
+  }
+
   const datasetFlagIdx = args.indexOf('--dataset');
   if (datasetFlagIdx !== -1) {
     const customPath = args[datasetFlagIdx + 1];
@@ -149,7 +162,13 @@ async function main() {
   const patternStats = {};
 
   for (const tc of cases) {
-    const { id, pattern, policy_narrative, expected_rego } = tc;
+    const { id, pattern, expected_rego } = tc;
+    const policy_narrative = tc[narrativeField];
+
+    if (policy_narrative === undefined) {
+      console.error(`[${id}] field "${narrativeField}" not found in test case`);
+      process.exit(1);
+    }
 
     if (!patternStats[pattern]) {
       patternStats[pattern] = { pass: 0, total: 0 };
