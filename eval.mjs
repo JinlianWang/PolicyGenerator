@@ -2,12 +2,14 @@
 //
 // Usage:
 //   export OPENAI_API_KEY="your_api_key_here"
-//   node eval.mjs                        # all cases
-//   node eval.mjs 30-40                  # range
-//   node eval.mjs 210                    # single case
-//   node eval.mjs 138-139,200-210,208    # mixed ranges and singles (spaces allowed)
+//   node eval.mjs                                        # all cases
+//   node eval.mjs 30-40                                  # range
+//   node eval.mjs 210                                    # single case
+//   node eval.mjs 138-139,200-210,208                    # mixed ranges and singles (spaces allowed)
+//   node eval.mjs --dataset my.json                      # custom dataset, all cases
+//   node eval.mjs --dataset my.json 200-210              # custom dataset + filter
 //
-// Runs all cases in policy_rego_eval_dataset.json through generate-rego.mjs,
+// Runs all cases in policy_rego_eval_dataset.json (or --dataset file) through generate-rego.mjs,
 // compares output semantically, and prints pass/fail stats.
 
 import { readFileSync } from 'fs';
@@ -84,13 +86,26 @@ function runCase(narrative) {
 }
 
 async function main() {
-  const datasetPath = join(__dirname, 'policy_rego_eval_dataset.json');
+  // Parse --dataset <path> flag from argv, leaving remaining args for the filter.
+  const args = process.argv.slice(2);
+  let datasetPath = join(__dirname, 'policy_rego_eval_dataset.json');
+  const datasetFlagIdx = args.indexOf('--dataset');
+  if (datasetFlagIdx !== -1) {
+    const customPath = args[datasetFlagIdx + 1];
+    if (!customPath || customPath.startsWith('-')) {
+      console.error('--dataset requires a file path argument');
+      process.exit(1);
+    }
+    datasetPath = customPath.startsWith('/') ? customPath : join(process.cwd(), customPath);
+    args.splice(datasetFlagIdx, 2);
+  }
+
   const dataset = JSON.parse(readFileSync(datasetPath, 'utf8'));
 
   // Optional filter argument — comma-separated tokens, each a single number or N-M range.
   // Spaces around commas and dashes are ignored.
   // Examples: "200-210"  "210"  "138-139,200-210,208"  "200, 210"
-  const rangeArg = process.argv[2];
+  const rangeArg = args[0];
   let selectedIds = null;
   if (rangeArg) {
     selectedIds = new Set();
