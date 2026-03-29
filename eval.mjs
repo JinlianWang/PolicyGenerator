@@ -3,11 +3,11 @@
 // Usage:
 //   export OPENAI_API_KEY="your_api_key_here"
 //   node eval.mjs                                        # all cases
-//   node eval.mjs 30-40                                  # range
-//   node eval.mjs 210                                    # single case
-//   node eval.mjs 138-139,200-210,208                    # mixed ranges and singles (spaces allowed)
+//   node eval.mjs --range 30-40                          # range
+//   node eval.mjs --range 210                            # single case
+//   node eval.mjs --range 138-139,200-210,208            # mixed ranges and singles (spaces allowed)
 //   node eval.mjs --dataset my.json                      # custom dataset, all cases
-//   node eval.mjs --dataset my.json 200-210              # custom dataset + filter
+//   node eval.mjs --dataset my.json --range 200-210      # custom dataset + filter
 //   node eval.mjs --verbose                              # print narrative + Rego for passing cases too
 //   node eval.mjs --narrative-field alt_narrative        # use a different field as the input narrative
 //
@@ -119,10 +119,21 @@ async function main() {
 
   const dataset = JSON.parse(readFileSync(datasetPath, 'utf8'));
 
-  // Optional filter argument — comma-separated tokens, each a single number or N-M range.
+  // Optional --range flag — comma-separated tokens, each a single number or N-M range.
+  // Numbers are matched against the numeric part of each test case's id (e.g. TC200 → 200).
   // Spaces around commas and dashes are ignored.
-  // Examples: "200-210"  "210"  "138-139,200-210,208"  "200, 210"
-  const rangeArg = args[0];
+  // Examples: --range 200-210   --range 210   --range 138-139,200-210,208
+  let rangeArg = null;
+  const rangeFlagIdx = args.indexOf('--range');
+  if (rangeFlagIdx !== -1) {
+    rangeArg = args[rangeFlagIdx + 1];
+    if (!rangeArg || rangeArg.startsWith('-')) {
+      console.error('--range requires a value, e.g. --range 200-210');
+      process.exit(1);
+    }
+    args.splice(rangeFlagIdx, 2);
+  }
+
   let selectedIds = null;
   if (rangeArg) {
     selectedIds = new Set();
@@ -141,7 +152,7 @@ async function main() {
       } else if (singleMatch) {
         selectedIds.add(parseInt(singleMatch[1], 10));
       } else {
-        console.error(`Invalid token "${token}" in filter. Expected a number or N-M range.`);
+        console.error(`Invalid token "${token}" in --range. Expected a number or N-M range.`);
         process.exit(1);
       }
     }
